@@ -343,3 +343,5 @@ body { overflow-x: hidden; -webkit-font-smoothing: antialiased; text-rendering: 
 .footer-bottom nav{display:flex;align-items:center;gap:clamp(12px,2vw,26px);flex-wrap:wrap}
 .footer-bottom a:hover{color:#e0c76e}
 @media(max-width:760px){.site-footer{padding:32px 6% 0}.footer-main{grid-template-columns:1fr;gap:22px;padding-bottom:26px}.footer-bottom{align-items:flex-start;flex-direction:column;padding:17px 0;gap:13px}.footer-bottom nav{gap:12px 18px}.site-footer .footer-brand{font-size:16px}}
+
+.footer-social-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}.footer-social-links a{display:inline-flex;align-items:center;padding:8px 11px;border:1px solid #596579;border-radius:3px;color:#e7e9ec;font-size:10px;transition:background .2s,border-color .2s,color .2s}.footer-social-links a:hover{background:#c7ad5e;border-color:#c7ad5e;color:#17202b}
