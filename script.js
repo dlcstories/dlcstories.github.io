@@ -8,7 +8,7 @@ function assetPath(path){if(!path)return '';const clean=String(path).replace(/^\
 function posterMarkup(book,index){
  const cover=assetPath(book.cover);
  const classes=['poster-one','poster-two','poster-three','poster-four','poster-five','poster-six'];
- const poster=cover?`<a class="poster real-cover" href="#book-${encodeURIComponent(book.slug)}" data-book="${escapeHTML(book.slug)}" aria-label="${escapeHTML(book.title)} by ${escapeHTML(book.author)}"><img src="${escapeHTML(cover)}" alt="${escapeHTML(book.title)} book cover" loading="lazy"></a>`:
+ const poster=cover?`<a class="poster real-cover" href="./books/${encodeURIComponent(book.slug)}/" data-book="${escapeHTML(book.slug)}" aria-label="${escapeHTML(book.title)} by ${escapeHTML(book.author)}"><img src="${escapeHTML(cover)}" alt="${escapeHTML(book.title)} book cover" loading="lazy"></a>`:
  `<a class="poster ${classes[index%classes.length]}" href="#book-${encodeURIComponent(book.slug)}" data-book="${escapeHTML(book.slug)}" aria-label="${escapeHTML(book.title)} by ${escapeHTML(book.author)}"><span class="poster-tag">DLC STORIES</span><span class="poster-title">${escapeHTML(book.title)}</span><span class="poster-author">${escapeHTML(book.author)}</span><span class="poster-number">${String(index+1).padStart(2,'0')} / DLC</span></a>`;
  return `<article class="story-card" data-category="${escapeHTML(book.status||'Coming Soon')}" data-search="${escapeHTML([book.title,book.author,book.category,book.synopsis].join(' ').toLowerCase())}">${poster}<div class="card-meta"><div><h3>${escapeHTML(book.title)}</h3><p>${escapeHTML(book.author)}</p></div><span class="genre">${escapeHTML(book.status||'Coming Soon')}</span></div></article>`;
 }
@@ -33,12 +33,12 @@ function renderFeatured(){
  const isDirectFile=!pageUrl&&!book.downloadUrl&&!!file;
  document.getElementById('featuredActions').innerHTML=`<button class="primary" type="button" id="featuredExplore">Explore this book <span>↗</span></button>`+
   (url?`<a class="featured-download" href="${escapeHTML(url)}" ${isDirectFile?'download':''} target="_blank" rel="noopener">${pageUrl?'Open download page':'Download '+escapeHTML(book.format||'Book')} ↓</a>`:'');
- document.getElementById('featuredExplore').addEventListener('click',()=>showBook(book.slug));
+ document.getElementById('featuredExplore').addEventListener('click',()=>{window.location.href='./books/'+encodeURIComponent(book.slug)+'/';});
 }
 function renderBooks(){
  renderFeatured();
  library.innerHTML=books.length?books.map(posterMarkup).join(''):'<p class="library-note">No books have been added yet.</p>';
- library.querySelectorAll('[data-book]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();showBook(link.dataset.book)}));
+ // Book cards use real static URLs so search engines and visitors can open each book page directly.
  applyFilters();
 }
 function applyFilters(){const selected=document.querySelector('.filter.active')?.dataset.filter||'All';const q=(input?.value||'').trim().toLowerCase();library.querySelectorAll('.story-card').forEach(card=>{const matchesFilter=selected==='All'||card.dataset.category===selected;const matchesSearch=!q||card.dataset.search.includes(q);card.hidden=!(matchesFilter&&matchesSearch);});}
