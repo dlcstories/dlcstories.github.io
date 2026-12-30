@@ -28,9 +28,11 @@ function renderFeatured(){
  document.getElementById('featuredAuthor').textContent='By '+book.author;
  document.getElementById('featuredDescription').textContent=book.synopsis||'Discover this story from the DLC Stories library.';
  const file=assetPath(book.downloadFile);
- const url=book.downloadUrl||file;
+ const pageUrl=book.downloadPageUrl||'';
+ const url=pageUrl||book.downloadUrl||file;
+ const isDirectFile=!pageUrl&&!book.downloadUrl&&!!file;
  document.getElementById('featuredActions').innerHTML=`<button class="primary" type="button" id="featuredExplore">Explore this book <span>↗</span></button>`+
-  (url?`<a class="featured-download" href="${escapeHTML(url)}" ${file?'download':''} target="_blank" rel="noopener">Download ${escapeHTML(book.format||'Book')} ↓</a>`:'');
+  (url?`<a class="featured-download" href="${escapeHTML(url)}" ${isDirectFile?'download':''} target="_blank" rel="noopener">${pageUrl?'Open download page':'Download '+escapeHTML(book.format||'Book')} ↓</a>`:'');
  document.getElementById('featuredExplore').addEventListener('click',()=>showBook(book.slug));
 }
 function renderBooks(){
@@ -40,7 +42,7 @@ function renderBooks(){
  applyFilters();
 }
 function applyFilters(){const selected=document.querySelector('.filter.active')?.dataset.filter||'All';const q=(input?.value||'').trim().toLowerCase();library.querySelectorAll('.story-card').forEach(card=>{const matchesFilter=selected==='All'||card.dataset.category===selected;const matchesSearch=!q||card.dataset.search.includes(q);card.hidden=!(matchesFilter&&matchesSearch);});}
-function showBook(slug){const book=books.find(item=>item.slug===slug);if(!book)return;document.getElementById('dialogTitle').textContent=book.title;document.getElementById('dialogAuthor').textContent='By '+book.author;document.getElementById('dialogDescription').textContent=book.synopsis||'More details about this book will be added soon.';document.getElementById('dialogExtra').textContent=[book.category,book.language,book.format].filter(Boolean).join(' · ');const cover=document.getElementById('dialogCover');cover.innerHTML=book.cover?`<img src="${escapeHTML(assetPath(book.cover))}" alt="${escapeHTML(book.title)} cover">`:`<div class="dialog-placeholder">DLC<br>STORIES</div>`;const actions=document.getElementById('dialogActions');const file=assetPath(book.downloadFile);const url=book.downloadUrl||file;actions.innerHTML=url?`<a class="primary" href="${escapeHTML(url)}" ${file?'download':''} target="_blank" rel="noopener">Download ${escapeHTML(book.format||'Book')} ↗</a>`:`<span class="dialog-status">${escapeHTML(book.status==='Available'?'Download link will be added shortly':'Download coming soon')}</span>`;document.getElementById('bookDialog').showModal();}
+function showBook(slug){const book=books.find(item=>item.slug===slug);if(!book)return;document.getElementById('dialogTitle').textContent=book.title;document.getElementById('dialogAuthor').textContent='By '+book.author;document.getElementById('dialogDescription').textContent=book.synopsis||'More details about this book will be added soon.';document.getElementById('dialogExtra').textContent=[book.category,book.language,book.format].filter(Boolean).join(' · ');const cover=document.getElementById('dialogCover');cover.innerHTML=book.cover?`<img src="${escapeHTML(assetPath(book.cover))}" alt="${escapeHTML(book.title)} cover">`:`<div class="dialog-placeholder">DLC<br>STORIES</div>`;const actions=document.getElementById('dialogActions');const file=assetPath(book.downloadFile);const pageUrl=book.downloadPageUrl||'';const url=pageUrl||book.downloadUrl||file;const isDirectFile=!pageUrl&&!book.downloadUrl&&!!file;actions.innerHTML=url?`<a class="primary" href="${escapeHTML(url)}" ${isDirectFile?'download':''} target="_blank" rel="noopener">${pageUrl?'Open download page':'Download '+escapeHTML(book.format||'Book')} ↗</a>`:`<span class="dialog-status">${escapeHTML(book.status==='Available'?'Download link will be added shortly':'Download coming soon')}</span>`;document.getElementById('bookDialog').showModal();}
 filters.forEach(button=>button.addEventListener('click',()=>{filters.forEach(x=>x.classList.remove('active'));button.classList.add('active');applyFilters();}));
 document.getElementById('searchToggle').addEventListener('click',()=>{panel.classList.add('open');input.focus();});
 document.getElementById('searchClose').addEventListener('click',()=>{panel.classList.remove('open');input.value='';applyFilters();});

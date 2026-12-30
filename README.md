@@ -35,3 +35,11 @@ In Pages CMS → Books, add a new list item. Fill in a unique URL slug (lowercas
 
 ## Homepage featured book
 In Pages CMS, edit the Books collection and enable **Feature on homepage (select ONE book only)** for the one book you want in the large homepage spotlight. Disable it on the previously featured book first. If more than one book is selected, the website displays the first featured book in `data/books.json`. If none is selected, the spotlight is hidden. The regular book grid remains unchanged.
+
+
+## Blogger download pages (hybrid setup)
+- The existing Pages CMS Books collection now includes an optional **Blogger download page URL** field (`downloadPageUrl`).
+- Add the URL of the matching Blogger post/page in that field for each book.
+- When a Blogger URL is present, the website's book dialog and featured-book action open that Blogger page. The book catalogue, covers, synopsis, status, and featured selection remain managed by Pages CMS as before.
+- If the Blogger URL is empty, the site keeps its previous fallback behavior: `downloadUrl`, then the uploaded `downloadFile` PDF.
+- This is navigation-based separation, not access control. A Blogger page URL can still be opened directly by anyone who knows it.

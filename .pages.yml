@@ -1,0 +1,72 @@
+media:
+  - name: covers
+    label: Book covers
+    input: assets/covers
+    output: assets/covers
+    categories: [image]
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+  - name: books
+    label: Book files
+    input: assets/books
+    output: assets/books
+    categories: [document]
+    extensions: [pdf]
+    rename: safe
+content:
+  - name: books
+    label: Books
+    type: file
+    path: data/books.json
+    format: json
+    list: true
+    fields:
+      - name: slug
+        label: URL slug (unique)
+        type: string
+        required: true
+      - name: title
+        label: Book title
+        type: string
+        required: true
+      - name: author
+        label: Author
+        type: string
+        required: true
+      - name: category
+        label: Genre / category
+        type: string
+      - name: status
+        label: Availability
+        type: select
+        options:
+          values: [Available, Coming Soon]
+      - name: synopsis
+        label: Book description / synopsis
+        type: rich-text
+      - name: cover
+        label: Cover image
+        type: image
+        options:
+          media: covers
+      - name: language
+        label: Language
+        type: string
+      - name: format
+        label: Format
+        type: string
+      - name: downloadPageUrl
+        label: Blogger download page URL (optional)
+        type: string
+      - name: downloadUrl
+        label: External download URL (optional)
+        type: string
+      - name: downloadFile
+        label: Upload PDF (optional)
+        type: file
+        options:
+          media: books
+          extensions: [pdf]
+      - name: featured
+        label: Feature on homepage (select ONE book only)
+        type: boolean
