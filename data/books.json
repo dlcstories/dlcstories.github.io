@@ -1,0 +1,77 @@
+[
+  {
+    "slug": "the-dark-angel",
+    "title": "The Dark Angel23",
+    "author": "Jaina Jacob",
+    "category": "Horror",
+    "status": "Coming Soon",
+    "synopsis": "Book description will be added soon.",
+    "cover": "assets/covers/the-dark-angel.webp",
+    "language": "Malayalam",
+    "format": "PDF",
+    "featured": false
+  },
+  {
+    "slug": "thanal-marachottil",
+    "title": "Thanal Marachottil",
+    "author": "Akash Krishna",
+    "category": "Drama",
+    "status": "Coming Soon",
+    "synopsis": "Book description will be added soon.",
+    "language": "Malayalam",
+    "format": "PDF",
+    "featured": false
+  },
+  {
+    "slug": "peytha-mazhayum-niranja-kannum",
+    "title": "Peytha Mazhayum Niranja Kannum",
+    "author": "Akash Krishna",
+    "category": "Romantic",
+    "status": "Coming Soon",
+    "synopsis": "Book description will be added soon.",
+    "language": "Malayalam",
+    "format": "PDF",
+    "featured": false
+  },
+  {
+    "slug": "manassil-virinja-mandharam",
+    "title": "Manassil Virinja Mandharam",
+    "author": "Akash Krishna",
+    "category": "Romantic",
+    "status": "Coming Soon",
+    "synopsis": "DLC Stories original — second edition.",
+    "cover": "assets/covers/manassil-virinja-mandharam.webp",
+    "language": "Malayalam",
+    "format": "PDF",
+    "featured": true
+  },
+  {
+    "slug": "ormakalil-ennum-nee",
+    "title": "Ormakalil Ennum Nee",
+    "author": "Nivedhya",
+    "category": "Nostalgic",
+    "status": "Coming Soon",
+    "synopsis": "Book description will be added soon.",
+    "language": "Malayalam",
+    "format": "PDF",
+    "featured": false
+  },
+  {
+    "slug": "lakshmanapuram-chapter-2",
+    "title": "Lakshmanapuram | Chapter 2",
+    "author": "A.R. Krishna",
+    "category": "Drama",
+    "status": "Coming Soon",
+    "synopsis": "The second chapter of Lakshmanapuram.",
+    "cover": "assets/covers/lakshmanapuram-chapter-2.webp",
+    "language": "Malayalam",
+    "format": "PDF",
+    "featured": false
+  },
+  {
+    "slug": "bellotu-mana",
+    "title": "Vellottu Mana",
+    "author": "AR Krishna",
+    "featured": false
+  }
+]
