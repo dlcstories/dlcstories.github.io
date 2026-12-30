@@ -68,7 +68,7 @@ if(bookDialog) bookDialog.addEventListener('click',event=>{if(event.target===eve
 // and categorized with the exact labels "Articles" and "Ezhuthidam".
 const BLOGGER_HOME='https://dlcstoriesweb.blogspot.com';
 function plainText(html){
- const node=document.createElement('div'); node.innerHTML=html||''; return (node.textContent||node.innerText||'').replace(/\\s+/g,' ').trim();
+ const node=document.createElement('div'); node.innerHTML=html||''; return (node.textContent||node.innerText||'').replace(/\s+/g,' ').trim();
 }
 function loadBloggerLabel(label,targetId){
  const target=document.getElementById(targetId); if(!target)return;
@@ -87,7 +87,7 @@ function loadBloggerLabel(label,targetId){
    const date=entry.published?.$t?new Date(entry.published.$t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
    const author=entry.author?.[0]?.name?.$t||'DLC Stories';
    const thumb=entry.media$thumbnail?.url||'';
-   return `<article class="editorial-card"><a class="editorial-thumb" href="${escapeHTML(link)}" target="_blank" rel="noopener">${thumb?`<img src="${escapeHTML(thumb.replace(/\\/s\\d+(-c)?\\//,'/s640/'))}" alt="" loading="lazy">`:'<span class="editorial-monogram">DLC</span>'}</a><div class="editorial-card-copy"><p class="editorial-meta">${escapeHTML(author)}${date?' · '+escapeHTML(date):''}</p><h3><a href="${escapeHTML(link)}" target="_blank" rel="noopener">${escapeHTML(title)}</a></h3><p>${escapeHTML(excerpt)}</p><a class="editorial-read" href="${escapeHTML(link)}" target="_blank" rel="noopener">Read story ↗</a></div></article>`;
+   return `<article class="editorial-card"><a class="editorial-thumb" href="${escapeHTML(link)}" target="_blank" rel="noopener">${thumb?`<img src="${escapeHTML(thumb.replace('/s72-c/','/s640/'))}" alt="" loading="lazy">`:'<span class="editorial-monogram">DLC</span>'}</a><div class="editorial-card-copy"><p class="editorial-meta">${escapeHTML(author)}${date?' · '+escapeHTML(date):''}</p><h3><a href="${escapeHTML(link)}" target="_blank" rel="noopener">${escapeHTML(title)}</a></h3><p>${escapeHTML(excerpt)}</p><a class="editorial-read" href="${escapeHTML(link)}" target="_blank" rel="noopener">Read story ↗</a></div></article>`;
   }).join('');
   initScrollReveals();
  };
