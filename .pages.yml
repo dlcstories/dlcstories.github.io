@@ -70,3 +70,7 @@ content:
       - name: featured
         label: Feature on homepage (select ONE book only)
         type: boolean
+
+      - name: dlcOriginal
+        label: DLC Original badge
+        type: boolean
