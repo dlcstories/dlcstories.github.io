@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#191b1a">
-  <meta name="description" content="Discover Malayalam stories, romance, drama, horror and original writing at DLC Stories. Explore stories by emerging writers and find your next read.">
+  <meta name="description" content="Discover books, articles and short stories at DLC Stories — deepening literary connections. Explore Malayalam writing and new voices.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://dlcstories.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DLC Stories">
   <meta property="og:title" content="DLC Stories | Malayalam Stories & Original Writing">
-  <meta property="og:description" content="Discover Malayalam stories, romance, drama, horror and original writing at DLC Stories.">
+  <meta property="og:description" content="Discover books, articles and short stories at DLC Stories — deepening literary connections.">
   <meta property="og:url" content="https://dlcstories.github.io/">
   <meta property="og:locale" content="en_IN">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="DLC Stories | Malayalam Stories & Original Writing">
-  <meta name="twitter:description" content="Explore stories, discover writers and find your next read at DLC Stories.">
+  <meta name="twitter:description" content="Explore books, articles and short stories at DLC Stories.">
   <title>DLC Stories | Malayalam Stories, Fiction & Original Writing</title>
   <script type="application/ld+json">
   {
@@ -34,18 +34,18 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261231">
+  <link rel="stylesheet" href="styles.css?v=20270101">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#home"><span class="brand-mark">D</span><span>DLC <b>STORIES</b><small>A WORLD BEYOND WORDS</small></span></a>
-    <nav><a class="active" href="#home">Home</a><a href="#discover">Discover</a><a href="#originals">DLC Originals</a><a href="#authors">Authors</a></nav>
+    <nav><a class="active" href="#home">Home</a><a href="#discover">Books</a><a href="#articles">Articles</a><a href="#ezhuthidam">Ezhuthidam</a><a href="#authors">Authors</a></nav>
     <div class="actions"><button class="icon-btn" id="searchToggle" aria-label="Search">⌕</button><button class="menu-btn" id="menuToggle" aria-label="Menu">☰</button><a class="join" href="#discover">Explore stories <span>↗</span></a></div>
   </header>
   <main id="home">
     <section class="hero">
-      <div class="hero-copy"><p class="eyebrow"><i></i> STORIES THAT STAY WITH YOU</p><h1>Every story<br>opens a <em>world.</em></h1><p class="hero-desc">Find your next unforgettable read. Explore new voices, timeless emotions and stories worth getting lost in.</p><div class="hero-actions"><a class="primary" href="#discover">Explore the library <span>↗</span></a><a class="text-link" href="#originals">Discover originals <span>→</span></a></div><div class="hero-note"><span class="note-line"></span><span>READ. FEEL. IMAGINE.</span></div></div>
-      <div class="hero-art"><div class="art-glow"></div><div class="floating-label">THE ART OF<br>STORYTELLING</div><div class="hero-book"><div class="book-top">DLC ORIGINALS <span>VOL. 01</span></div><div class="book-art"><div class="moon"></div><div class="silhouette"></div></div><div class="book-bottom"><small>A STORY COLLECTION</small><strong>BETWEEN<br>THE LINES</strong><span>Stories for the curious soul</span></div></div><div class="art-caption">A NEW CHAPTER BEGINS <span>✳</span></div></div>
+      <div class="hero-copy"><p class="eyebrow"><i></i> DEEPENING LITERARY CONNECTIONS</p><h1>Every story<br>opens a <em>world.</em></h1><p class="hero-desc">Find your next unforgettable read. Explore new voices, timeless emotions and stories worth getting lost in.</p><div class="hero-actions"><a class="primary" href="#discover">Explore the library <span>↗</span></a><a class="text-link" href="#articles">Explore more <span>→</span></a></div><div class="hero-note"><span class="note-line"></span><span>READ. FEEL. IMAGINE.</span></div></div>
+      <div class="hero-art"><div class="art-glow"></div><div class="floating-label">THE ART OF<br>STORYTELLING</div><div class="hero-book"><div class="book-top">DLC STORIES <span>THE DIGITAL LIBRARY</span></div><div class="book-art"><div class="moon"></div><div class="silhouette"></div></div><div class="book-bottom"><small>DEEPENING THE</small><strong>LITERARY<br>CONNECTIONS</strong><span>Books · Articles · Short Stories</span></div></div><div class="art-caption">A NEW CHAPTER BEGINS <span>✳</span></div></div>
     </section>
     <section class="featured-section section" id="featuredSpotlight" aria-label="Featured story" hidden>
       <div class="featured-kicker"><span class="featured-rule"></span><span>EDITOR'S PICK · FEATURED STORY</span></div>
@@ -63,15 +63,23 @@
     </section>
     <section class="discover section" id="discover">
       <div class="section-head"><div><p class="eyebrow">YOUR NEXT OBSESSION</p><h2>Explore stories<span>.</span></h2><p class="sub">A carefully gathered collection of worlds, words and wonder.</p></div><a class="view-all" href="#library">View all stories <span>↗</span></a></div>
-      <div class="filters" role="group" aria-label="Filter stories"><button class="filter active" data-filter="All">All books</button><button class="filter" data-filter="Available">Available</button><button class="filter" data-filter="Coming Soon">Coming soon</button></div>
+      <div class="filters" role="group" aria-label="Filter books"><button class="filter active" data-filter="All">All books</button><button class="filter" data-filter="Available">Available</button><button class="filter" data-filter="Coming Soon">Coming soon</button><button class="filter" data-filter="DLC Originals">DLC Originals</button></div>
       <div class="poster-grid" id="library" aria-live="polite"><p class="library-note">Loading the library…</p></div>
       <p class="library-note" id="libraryNote">More stories are on the way.</p>
     </section>
-    <section class="originals section" id="originals"><div class="original-copy"><p class="eyebrow">MADE WITH IMAGINATION</p><h2>Stories born<br>at <em>DLC.</em></h2><p>Original voices. New perspectives. Stories created to move you, surprise you and stay long after the last page.</p><a class="primary light" href="#library">Explore DLC Originals <span>↗</span></a></div><div class="original-stamp">DLC<br><span>ORIGINALS</span><b>✳</b></div></section>
+    
+    <section class="editorial-feed section" id="articles" data-blogger-label="Articles">
+      <div class="section-head"><div><p class="eyebrow">IDEAS · PERSPECTIVES · KNOWLEDGE</p><h2>Articles<span>.</span></h2><p class="sub">Thoughts, insights and stories beyond the pages.</p></div><a class="view-all" href="https://dlcstoriesweb.blogspot.com/search/label/Articles" target="_blank" rel="noopener">View all articles ↗</a></div>
+      <div class="editorial-grid" id="articlesFeed" aria-live="polite"><p class="library-note">Loading articles…</p></div>
+    </section>
+    <section class="editorial-feed section" id="ezhuthidam" data-blogger-label="Ezhuthidam">
+      <div class="section-head"><div><p class="eyebrow">A SPACE FOR CREATIVE VOICES</p><h2>Ezhuthidam<span>.</span></h2><p class="sub">Short stories, creative writing and words from our readers.</p></div><a class="view-all" href="https://dlcstoriesweb.blogspot.com/search/label/Ezhuthidam" target="_blank" rel="noopener">View all stories ↗</a></div>
+      <div class="editorial-grid" id="ezhuthidamFeed" aria-live="polite"><p class="library-note">Loading stories…</p></div>
+    </section>
     <section class="authors section" id="authors"><div><p class="eyebrow">THE PEOPLE BEHIND THE PAGES</p><h2>Meet the <em>authors.</em></h2></div><p class="authors-desc">Every writer has a world of their own. Get to know the voices shaping the stories you love.</p></section>
   </main>
   <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">D</span><span>DLC <b>STORIES</b><small>A WORLD BEYOND WORDS</small></span></a><p>© 2026 DLC Stories. Made for the love of stories.</p><a href="#home">Back to top ↑</a></footer>
   <div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="Search stories or authors…" aria-label="Search stories"><button id="searchClose" aria-label="Close search">×</button></div>
   <dialog class="book-dialog" id="bookDialog"><button class="dialog-close" id="dialogClose" aria-label="Close">×</button><div class="dialog-layout"><div class="dialog-cover" id="dialogCover"></div><div class="dialog-copy"><p class="eyebrow">DLC STORIES LIBRARY</p><h2 id="dialogTitle"></h2><p class="dialog-author" id="dialogAuthor"></p><p id="dialogDescription"></p><p class="dialog-extra" id="dialogExtra"></p><div class="dialog-actions" id="dialogActions"></div></div></div></dialog>
-  <script src="script.js?v=20261231"></script>
+  <script src="script.js?v=20270101"></script>
 </body></html>
