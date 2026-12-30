@@ -62,7 +62,7 @@ ${imageUrl ? `<meta property="og:image" content="${imageUrl}">` : ""}
 .book-page h1{font:600 clamp(36px,5vw,62px)/1.1 'Playfair Display',serif;margin:14px 0}
 .book-author{color:#c5a66b}.book-description{line-height:1.9;color:#c6c0b5;white-space:pre-wrap;max-width:65ch}
 .book-meta{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0;color:#c5a66b;font-size:11px;letter-spacing:.08em}
-.book-meta span{border:1px solid #75634288;padding:8px 12px}.book-meta .dlc-original-page-badge{background:#c5a66b;color:#191b1a;border-color:#c5a66b;font-weight:700;letter-spacing:.12em}
+.book-meta span{border:1px solid #75634288;padding:8px 12px}
 .book-cta{display:inline-block;margin-top:18px;padding:14px 20px;background:#c5a66b;color:#191b1a;font-size:12px;font-weight:700}
 .book-back{display:inline-block;margin-top:28px;color:#d8c9a8;border-bottom:1px solid #756342;padding-bottom:6px;font-size:12px}
 @media(max-width:650px){.book-page{grid-template-columns:1fr;padding:42px 7%;gap:28px}.book-page img,.book-placeholder{width:min(65%,240px);margin:auto}.book-copy{text-align:center}.book-description{text-align:left}}
@@ -73,7 +73,7 @@ ${imageUrl ? `<meta property="og:image" content="${imageUrl}">` : ""}
 <main class="book-page">
 ${cover ? `<img src="${esc(cover)}" alt="${esc(title)} book cover" fetchpriority="high">` : '<div class="book-placeholder">DLC<br>STORIES</div>'}
 <section class="book-copy"><p class="eyebrow">DLC STORIES · BOOK CATALOGUE</p><h1>${esc(title)}</h1><p class="book-author">By ${esc(author)}</p>
-<div class="book-meta">${book.dlcOriginal ? '<span class="dlc-original-page-badge">DLC ORIGINAL</span>' : ""}${[book.category, book.language, book.format, book.status].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join("")}</div>
+<div class="book-meta">${[book.category, book.language, book.format, book.status].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join("")}</div>
 <p class="book-description">${esc(description)}</p>
 ${downloadUrl ? `<a class="book-cta" href="${esc(downloadUrl)}" target="_blank" rel="noopener">Read / Download ↗</a>` : `<p class="book-description">Reading and download details will be available when this title is published.</p>`}
 <a class="book-back" href="../../#discover">← Back to the DLC Stories library</a></section></main>
