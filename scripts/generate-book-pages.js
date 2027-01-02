@@ -54,7 +54,7 @@ ${imageUrl ? `<meta property="og:image" content="${imageUrl}">` : ""}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../styles.css?v=20261231">
+<link rel="stylesheet" href="../../styles.css?v=20270102-1">
 <style>
 .book-page{min-height:calc(100vh - 82px);padding:clamp(48px,7vw,88px) clamp(7%,calc((100vw - 1160px)/2),12%);display:grid;grid-template-columns:minmax(220px,340px) minmax(0,1fr);gap:clamp(38px,7vw,100px);align-items:start;background:radial-gradient(ellipse at 18% 45%,#a88b5a12,transparent 38%),#191b1a;color:#f4f0e7}
 .book-cover-wrap{position:relative;width:100%;max-width:340px;margin:0 auto}
