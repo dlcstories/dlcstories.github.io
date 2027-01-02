@@ -43,7 +43,7 @@ function renderBooks(){
  initScrollReveals();
 }
 function initScrollReveals(){
- const targets=[...document.querySelectorAll('.section-head,.story-card,.original-copy,.original-stamp,.authors>div,.authors-desc,.featured-panel')];
+ const targets=[...document.querySelectorAll('.section-head,.story-card,.authors>div,.authors-desc,.featured-panel,.community-banner,.site-footer .footer-main > *')];
  if(!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
  document.documentElement.classList.add('reveal-ready');
  targets.forEach(el=>el.classList.add('reveal-item'));
