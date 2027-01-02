@@ -52,7 +52,16 @@ function initScrollReveals(){
  },{threshold:0.08,rootMargin:'0px 0px -28px 0px'});
  targets.forEach(el=>observer.observe(el));
 }
-function applyFilters(){const selected=document.querySelector('.filter.active')?.dataset.filter||'All';const q=(input?.value||'').trim().toLowerCase();library.querySelectorAll('.story-card').forEach(card=>{const matchesFilter=selected==='All'||card.dataset.category===selected;const matchesSearch=!q||card.dataset.search.includes(q);card.hidden=!(matchesFilter&&matchesSearch);});}
+function renderSearchResults(){
+ const box=document.getElementById('searchResults');
+ if(!box)return;
+ const q=(input?.value||'').trim().toLowerCase();
+ if(!q){box.innerHTML='';box.classList.remove('has-results');return;}
+ const matches=books.filter(book=>[book.title,book.author,book.category,book.synopsis].filter(Boolean).join(' ').toLowerCase().includes(q)).slice(0,6);
+ box.classList.add('has-results');
+ box.innerHTML=matches.length?matches.map(book=>`<a class="search-result" href="./books/${encodeURIComponent(book.slug)}/"><span class="search-result-cover">${book.cover?`<img src="${escapeHTML(assetPath(book.cover))}" alt="">`:'DLC'}</span><span class="search-result-copy"><strong>${escapeHTML(book.title)}</strong><small>${escapeHTML(book.author)} · ${escapeHTML(book.category||'Book')}</small></span><span class="search-result-arrow">↗</span></a>`).join(''):'<p class="search-empty">No stories found. Try another title or author.</p>';
+}
+function applyFilters(){const selected=document.querySelector('.filter.active')?.dataset.filter||'All';const q=(input?.value||'').trim().toLowerCase();library.querySelectorAll('.story-card').forEach(card=>{const matchesFilter=selected==='All'||card.dataset.category===selected;const matchesSearch=!q||card.dataset.search.includes(q);card.hidden=!(matchesFilter&&matchesSearch);});renderSearchResults();}
 function showBook(slug){const book=books.find(item=>item.slug===slug);if(!book)return;document.getElementById('dialogTitle').textContent=book.title;document.getElementById('dialogAuthor').textContent='By '+book.author;document.getElementById('dialogDescription').textContent=book.synopsis||'More details about this book will be added soon.';document.getElementById('dialogExtra').textContent=[book.category,book.language,book.format].filter(Boolean).join(' · ');const cover=document.getElementById('dialogCover');cover.innerHTML=book.cover?`<img src="${escapeHTML(assetPath(book.cover))}" alt="${escapeHTML(book.title)} cover">`:`<div class="dialog-placeholder">DLC<br>STORIES</div>`;const actions=document.getElementById('dialogActions');const file=assetPath(book.downloadFile);const pageUrl=book.downloadPageUrl||'';const url=pageUrl||book.downloadUrl||file;const isDirectFile=!pageUrl&&!book.downloadUrl&&!!file;actions.innerHTML=url?`<a class="primary" href="${escapeHTML(url)}" ${isDirectFile?'download':''} target="_blank" rel="noopener">${pageUrl?'Open download page':'Download '+escapeHTML(book.format||'Book')} ↗</a>`:`<span class="dialog-status">${escapeHTML(book.status==='Available'?'Download link will be added shortly':'Download coming soon')}</span>`;document.getElementById('bookDialog').showModal();}
 filters.forEach(button=>button.addEventListener('click',()=>{filters.forEach(x=>x.classList.remove('active'));button.classList.add('active');applyFilters();}));
 document.getElementById('searchToggle').addEventListener('click',()=>{panel.classList.add('open');input.focus();});
