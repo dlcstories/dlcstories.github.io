@@ -77,7 +77,14 @@ ${cover ? `<img src="${esc(cover)}" alt="${esc(title)} book cover" fetchpriority
 <p class="book-description">${esc(description)}</p>
 ${downloadUrl ? `<a class="book-cta" href="${esc(downloadUrl)}" target="_blank" rel="noopener">Read / Download ↗</a>` : `<p class="book-description">Reading and download details will be available when this title is published.</p>`}
 <a class="book-back" href="../../#discover">← Back to the DLC Stories library</a></section></main>
-<footer><a class="brand footer-brand" href="../../"><span class="brand-mark">D</span><b>DLC STORIES</b></a><p>© DLC Stories. Stories beyond words.</p><a href="../../#discover">Explore the library</a></footer>
+<footer class="site-footer">
+  <div class="footer-main">
+    <a class="brand footer-brand" href="../../" aria-label="DLC Stories home"><span class="brand-mark">D</span><span>DLC <b>STORIES</b><small>DEEPENING THE LITERARY CONNECTIONS</small></span></a>
+    <div class="footer-about"><h2>About Us</h2><p>DLC Stories is an independent literary platform from Kerala, bringing together stories, novels, poems and new creative voices. Our aim is to make reading more enjoyable and help literature reach more people.</p></div>
+    <div class="footer-social"><h2>Connect</h2><p>Follow DLC Stories and stay connected with our latest updates.</p><div class="footer-social-links"><a href="https://www.facebook.com/dlcstories" target="_blank" rel="noopener noreferrer" aria-label="DLC Stories on Facebook">Facebook ↗</a><a href="https://instagram.com/dlcstories" target="_blank" rel="noopener noreferrer" aria-label="DLC Stories on Instagram">Instagram ↗</a></div></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 DLC Stories. All rights reserved.</p><nav aria-label="Footer navigation"><a href="../../">Home</a><a href="../../team.html">Meet the Team</a><a href="https://dlcarticles.blogspot.com/" target="_blank" rel="noopener noreferrer">Articles</a><a href="https://dlcreaders.blogspot.com/" target="_blank" rel="noopener noreferrer">Ezhuthidam</a><a href="../../#discover">Explore the library</a></nav></div>
+</footer>
 </body></html>`;
 
   const output = path.join("books", book.slug, "index.html");
