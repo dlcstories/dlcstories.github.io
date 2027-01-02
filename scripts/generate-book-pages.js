@@ -65,7 +65,7 @@ ${imageUrl ? `<meta property="og:image" content="${imageUrl}">` : ""}
 .book-meta span{border:1px solid #75634288;padding:8px 12px}
 .book-cta{display:inline-block;margin-top:18px;padding:14px 20px;background:#c5a66b;color:#191b1a;font-size:12px;font-weight:700}
 .book-back{display:inline-block;margin-top:28px;color:#d8c9a8;border-bottom:1px solid #756342;padding-bottom:6px;font-size:12px}
-@media(max-width:650px){.book-page{grid-template-columns:1fr;padding:42px 7%;gap:28px}.book-page img,.book-placeholder{width:min(65%,240px);margin:auto}.book-copy{text-align:center}.book-description{text-align:left}}
+@media(max-width:650px){.book-page{grid-template-columns:1fr;padding:42px 7%;gap:28px}.book-page img,.book-placeholder{width:min(65%,240px);margin:auto}.book-copy{text-align:center}.book-description{text-align:left}.book-cta{display:flex;width:min(100%,320px);min-height:48px;align-items:center;justify-content:center;margin:22px auto 0;text-align:center}.book-back{display:table;margin:24px auto 0}}
 </style>
 </head>
 <body>
