@@ -56,27 +56,36 @@ ${imageUrl ? `<meta property="og:image" content="${imageUrl}">` : ""}
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../styles.css?v=20261231">
 <style>
-.book-page{min-height:75vh;padding:65px 9%;display:grid;grid-template-columns:minmax(180px,300px) minmax(0,1fr);gap:7%;align-items:center;background:#191b1a;color:#f4f0e7}
-.book-page img,.book-placeholder{width:100%;aspect-ratio:2/3;object-fit:cover;box-shadow:0 25px 60px #0008}
+.book-page{min-height:calc(100vh - 82px);padding:clamp(48px,7vw,88px) clamp(7%,calc((100vw - 1160px)/2),12%);display:grid;grid-template-columns:minmax(220px,340px) minmax(0,1fr);gap:clamp(38px,7vw,100px);align-items:start;background:radial-gradient(ellipse at 18% 45%,#a88b5a12,transparent 38%),#191b1a;color:#f4f0e7}
+.book-cover-wrap{position:relative;width:100%;max-width:340px;margin:0 auto}
+.book-page img,.book-placeholder{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border:1px solid #ffffff16;box-shadow:0 28px 65px #0009;border-radius:3px}
+.book-cover-wrap:after{content:"";position:absolute;inset:12px -12px -12px 12px;border:1px solid #aa8a5355;border-radius:3px;z-index:0;pointer-events:none}
+.book-cover-wrap img,.book-cover-wrap .book-placeholder{position:relative;z-index:1}
 .book-placeholder{display:grid;place-content:center;text-align:center;background:linear-gradient(145deg,#40463e,#171b19);color:#c5a66b;font:600 30px 'Playfair Display',serif}
-.book-page h1{font:600 clamp(36px,5vw,62px)/1.1 'Playfair Display',serif;margin:14px 0}
-.book-author{color:#c5a66b}.book-description{line-height:1.9;color:#c6c0b5;white-space:pre-wrap;max-width:65ch}
-.book-meta{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0;color:#c5a66b;font-size:11px;letter-spacing:.08em}
-.book-meta span{border:1px solid #75634288;padding:8px 12px}
-.book-cta{display:inline-block;margin-top:18px;padding:14px 20px;background:#c5a66b;color:#191b1a;font-size:12px;font-weight:700}
-.book-back{display:inline-block;margin-top:28px;color:#d8c9a8;border-bottom:1px solid #756342;padding-bottom:6px;font-size:12px}
-@media(max-width:650px){.book-page{grid-template-columns:1fr;padding:42px 7%;gap:28px}.book-page img,.book-placeholder{width:min(65%,240px);margin:auto}.book-copy{text-align:center}.book-description{text-align:left}.book-cta{display:flex;width:min(100%,320px);min-height:48px;align-items:center;justify-content:center;margin:22px auto 0;text-align:center}.book-back{display:table;margin:24px auto 0}}
+.book-copy{min-width:0;max-width:760px;padding-top:5px}
+.book-page .eyebrow{color:#c5a66b;font-size:9px;letter-spacing:2.5px;margin:0 0 14px}
+.book-page h1{font:600 clamp(36px,4.5vw,62px)/1.08 'Playfair Display',serif;letter-spacing:-1.5px;margin:0 0 12px;color:#f5f0e7}
+.book-author{color:#c5a66b;font-size:14px;margin:0 0 20px}
+.book-meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px;color:#d9c79f;font-size:10px;letter-spacing:.04em}
+.book-meta span{border:1px solid #aa8a5355;background:#aa8a530d;padding:8px 12px;border-radius:2px}
+.book-description{line-height:1.95;color:#c6c0b5;white-space:pre-wrap;max-width:68ch;font-size:14px;margin:0 0 26px}
+.book-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:30px}
+.book-cta{display:inline-flex;min-height:50px;min-width:190px;align-items:center;justify-content:center;gap:14px;padding:0 24px;background:linear-gradient(135deg,#d5b777,#ad8d51);color:#191b1a;font-size:12px;font-weight:700;letter-spacing:.25px;border:1px solid #e2c98f;border-radius:3px;box-shadow:0 10px 24px #0003;transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+.book-cta:hover{transform:translateY(-2px);box-shadow:0 15px 30px #0005;filter:brightness(1.05)}
+.book-back{display:inline-flex;align-items:center;min-height:46px;padding:0 4px;color:#d8c9a8;border-bottom:1px solid #756342;padding-bottom:2px;font-size:11px;transition:color .2s,border-color .2s}
+.book-back:hover{color:#e6c77f;border-color:#e6c77f}
+@media(max-width:760px){.book-page{min-height:0;grid-template-columns:1fr;padding:42px 6% 58px;gap:34px}.book-cover-wrap{width:min(68%,250px)}.book-copy{text-align:center;margin:0 auto}.book-page h1{font-size:clamp(32px,8vw,45px);letter-spacing:-.8px}.book-description{text-align:left;font-size:13px;line-height:1.85}.book-meta{justify-content:center;margin-bottom:22px}.book-actions{flex-direction:column;align-items:stretch;gap:13px;margin-top:24px}.book-cta{width:100%;max-width:360px;margin:0 auto}.book-back{justify-content:center;align-self:center}.book-author{margin-bottom:17px}}
+@media(prefers-reduced-motion:reduce){.book-cta,.book-back{transition:none}}
 </style>
 </head>
 <body>
 <header class="topbar"><a class="brand" href="../../"><span class="brand-mark">D</span><span><b>DLC STORIES</b><small>A WORLD BEYOND WORDS</small></span></a><nav><a href="../../">Home</a><a href="../../#discover">Discover</a><a href="../../#originals">DLC Originals</a><a href="../../#authors">Authors</a></nav><a class="join" href="../../#discover">Explore stories <span>↗</span></a></header>
 <main class="book-page">
-${cover ? `<img src="${esc(cover)}" alt="${esc(title)} book cover" fetchpriority="high">` : '<div class="book-placeholder">DLC<br>STORIES</div>'}
+<div class="book-cover-wrap">${cover ? `<img src="${esc(cover)}" alt="${esc(title)} book cover" fetchpriority="high">` : '<div class="book-placeholder">DLC<br>STORIES</div>'}</div>
 <section class="book-copy"><p class="eyebrow">DLC STORIES · BOOK CATALOGUE</p><h1>${esc(title)}</h1><p class="book-author">By ${esc(author)}</p>
 <div class="book-meta">${[book.category, book.language, book.format, book.status].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join("")}</div>
 <p class="book-description">${esc(description)}</p>
-${downloadUrl ? `<a class="book-cta" href="${esc(downloadUrl)}" target="_blank" rel="noopener">Read / Download ↗</a>` : `<p class="book-description">Reading and download details will be available when this title is published.</p>`}
-<a class="book-back" href="../../#discover">← Back to the DLC Stories library</a></section></main>
+${downloadUrl ? `<div class="book-actions"><a class="book-cta" href="${esc(downloadUrl)}" target="_blank" rel="noopener">Read / Download <span>↗</span></a><a class="book-back" href="../../#discover">← Back to the library</a></div>` : `<p class="book-description">Reading and download details will be available when this title is published.</p><a class="book-back" href="../../#discover">← Back to the library</a>`}</section></main>
 <footer class="site-footer">
   <div class="footer-main">
     <a class="brand footer-brand" href="../../" aria-label="DLC Stories home"><span class="brand-mark">D</span><span>DLC <b>STORIES</b><small>DEEPENING THE LITERARY CONNECTIONS</small></span></a>
