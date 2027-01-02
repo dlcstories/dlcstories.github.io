@@ -348,3 +348,18 @@ body { overflow-x: hidden; -webkit-font-smoothing: antialiased; text-rendering: 
 .footer-bottom a:hover{color:#e1c76d}
 @media(max-width:900px){.footer-main{grid-template-columns:1fr 1.5fr;gap:32px}.footer-social{grid-column:2}.footer-brand-wrap{grid-row:span 2}}
 @media(max-width:620px){.site-footer{padding:0 6%}.footer-main{grid-template-columns:1fr;gap:25px;padding:32px 0 28px}.footer-social{grid-column:auto}.site-footer .footer-brand{font-size:17px}.footer-bottom{align-items:flex-start;flex-direction:column;justify-content:center;padding:17px 0;gap:14px}.footer-bottom nav{justify-content:flex-start;gap:12px 18px}.footer-bottom p,.footer-bottom a{font-size:10px}}
+
+
+/* Community call-to-action banners */
+.community-banners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding-top:12px;padding-bottom:58px}
+.community-banner{min-height:190px;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:13px;padding:28px 32px;border-radius:5px;color:#f7f3eb;background:#263748;box-shadow:0 12px 30px #17202b18;transition:transform .25s ease,box-shadow .25s ease}
+.community-banner:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.75;background:linear-gradient(100deg,#101b2bdc 0%,#182a3ab8 55%,#182a3a35 100%)}
+.community-banner:after{content:"✦";position:absolute;z-index:-1;right:7%;bottom:-55px;font:190px Georgia;color:#ffffff18;transform:rotate(-14deg)}
+.publish-banner{background:linear-gradient(125deg,#344c58,#7b7769 58%,#b9a17d)}
+.support-banner{background:linear-gradient(125deg,#203d58,#496c8b 58%,#8ba4b5)}
+.community-banner-kicker{font-size:9px;font-weight:700;letter-spacing:2px;color:#e0c67b}
+.community-banner-title{font:600 clamp(20px,2.5vw,29px)/1.2 'Playfair Display',serif;letter-spacing:-.3px}
+.community-banner-button{display:inline-flex;align-items:center;gap:17px;margin-top:3px;padding:10px 16px;border-radius:4px;background:#087f4d;color:white;font-size:11px;font-weight:700}
+.community-banner:hover{transform:translateY(-4px);box-shadow:0 18px 36px #17202b30}
+.community-banner-button span{font-size:14px}
+@media(max-width:700px){.community-banners{grid-template-columns:1fr;gap:14px;padding:8px 5.5% 44px}.community-banner{min-height:170px;padding:24px}.community-banner-title{font-size:24px}}
